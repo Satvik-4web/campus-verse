@@ -196,7 +196,7 @@ export const TeamMemberCard = ({ member }) => {
 
 export const TeamCardsGrid = ({ members = TEAM_MEMBERS }) => {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 w-full">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 w-full">
       {members.map((member) => (
         <TeamMemberCard key={member.id} member={member} />
       ))}

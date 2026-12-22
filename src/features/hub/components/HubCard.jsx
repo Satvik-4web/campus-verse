@@ -46,8 +46,8 @@ export const HubCard = ({ card, index, smoothScroll, interactive, onSelect }) =>
       <span className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] transition-all duration-700 ${card.featured ? 'bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-80' : 'bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 group-hover:via-[var(--accent)]'}`} />
 
       {/* Corner brackets: HUD reticle */}
-      {['left-4 top-4 border-l border-t', 'right-4 top-4 border-r border-t',
-        'left-4 bottom-4 border-l border-b', 'right-4 bottom-4 border-r border-b'].map((pos) => (
+      {['left-3 top-3 border-l border-t', 'right-3 top-3 border-r border-t',
+        'left-3 bottom-3 border-l border-b', 'right-3 bottom-3 border-r border-b'].map((pos) => (
         <span
           key={pos}
           className={`pointer-events-none absolute hidden h-4 w-4 rounded-[3px] border-white/20 transition-all duration-700 group-hover:border-[var(--accent)]/80 group-hover:scale-110 sm:block ${pos}`}
@@ -87,14 +87,14 @@ export const HubCard = ({ card, index, smoothScroll, interactive, onSelect }) =>
 
         <span className="my-5 hidden h-px w-full bg-gradient-to-r from-white/20 via-white/5 to-transparent sm:block transition-all duration-700 group-hover:from-[var(--accent)]/40 group-hover:via-[var(--accent)]/10" />
 
-        <span className="hidden items-center justify-between sm:flex">
-          <span className="flex flex-col">
+        <span className="hidden items-center justify-between gap-3 sm:flex">
+          <span className="flex min-w-0 flex-col">
             <span className="truncate whitespace-nowrap text-[8px] font-bold uppercase tracking-[0.3em] text-slate-500 group-hover:text-slate-400 transition-colors duration-700">{card.meta}</span>
             <span className="mt-1.5 text-[11px] font-black uppercase tracking-[0.25em] text-[var(--accent)] group-hover:drop-shadow-[0_0_10px_var(--accent)] transition-all duration-700">
               {card.cta}
             </span>
           </span>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-black/20 shadow-inner transition-all duration-700 group-hover:border-[var(--accent)]/50 group-hover:bg-[var(--accent)]/10 group-hover:shadow-[0_0_20px_color-mix(in_srgb,var(--accent)_30%,transparent)] group-hover:scale-110">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-black/20 shadow-inner transition-all duration-700 group-hover:border-[var(--accent)]/50 group-hover:bg-[var(--accent)]/10 group-hover:shadow-[0_0_20px_color-mix(in_srgb,var(--accent)_30%,transparent)] group-hover:scale-110">
             <ArrowRight size={15} className="text-slate-400 transition-all duration-700 group-hover:translate-x-1 group-hover:text-white" />
           </span>
         </span>

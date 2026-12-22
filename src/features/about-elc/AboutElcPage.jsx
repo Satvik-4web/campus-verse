@@ -66,7 +66,7 @@ export const AboutElcPage = () => {
             <button
               onClick={() => navigate(-1)}
               type="button"
-              className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-white/75 backdrop-blur-xl transition-all hover:border-sky-400/40 hover:bg-white/10 hover:text-white cursor-pointer active:scale-95"
+              className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-white/75 backdrop-blur-xl transition-all hover:border-sky-400/40 hover:bg-white/10 hover:text-white cursor-pointer active:scale-95"
             >
               <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-1" />
               <span className="text-[11px] font-bold uppercase tracking-[0.2em]">Back</span>
@@ -75,7 +75,7 @@ export const AboutElcPage = () => {
             <div className="h-5 w-px bg-white/10 hidden sm:block" />
 
             {/* Breadcrumbs */}
-            <nav className="hidden sm:flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/40">
+            <nav className="hidden sm:flex items-center gap-2 whitespace-nowrap text-[10px] uppercase tracking-[0.2em] text-white/40">
               <Link to="/" className="hover:text-sky-300 transition-colors">Campus Verse</Link>
               <span className="text-white/20">/</span>
               <Link to="/dashboard" className="hover:text-sky-300 transition-colors">Dashboard</Link>
@@ -87,13 +87,13 @@ export const AboutElcPage = () => {
           <div className="flex items-center gap-3">
             <Link
               to="/faculty"
-              className="hidden md:inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/75 backdrop-blur-xl transition-all hover:border-sky-400/40 hover:text-white"
+              className="hidden md:inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/75 backdrop-blur-xl transition-all hover:border-sky-400/40 hover:text-white"
             >
               <GraduationCap size={14} className="text-sky-400" />
               <span>Faculty Directory</span>
             </Link>
 
-            <div className="flex items-center gap-2.5 rounded-full border border-sky-500/25 bg-sky-950/40 px-4 py-2 backdrop-blur-xl">
+            <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-sky-500/25 bg-sky-950/40 px-4 py-2 backdrop-blur-xl">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]" />
               <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-sky-200">ELC Core Node</span>
             </div>
@@ -401,7 +401,7 @@ export const AboutElcPage = () => {
 
             <Link
               to="/faculty"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-white hover:border-sky-400/50 hover:bg-white/10 transition-all self-start sm:self-auto cursor-pointer"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-white hover:border-sky-400/50 hover:bg-white/10 transition-all self-start sm:self-auto cursor-pointer"
             >
               <span>View All 30+ Faculty</span>
               <ChevronRight size={14} />
@@ -425,7 +425,7 @@ export const AboutElcPage = () => {
                   whileInView="visible"
                   viewport={{ once: true, amount: 0.2 }}
                   variants={fadeInUp}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-6 backdrop-blur-xl transition-all duration-300 hover:border-sky-400/40"
+                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-6 backdrop-blur-xl transition-all duration-300 hover:border-sky-400/40"
                 >
                   <div className="flex items-center gap-4">
                     <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-sky-400/25 bg-sky-950/60 text-sm font-bold text-sky-300">

@@ -38,7 +38,7 @@ export const FACULTY_DATA = [
   {
     name: "Dr. Himanshu Chawla",
     role: "Assistant Professor",
-    email: "himashu.chawla@thapar.edu",
+    email: "himanshu.chawla@thapar.edu",
     image: "https://www.thapar.edu/webroot/files/faculty/489/1550205814489.jpg"
   },
   {

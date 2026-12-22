@@ -14,7 +14,7 @@ export const FacultyCard = ({ person, index }) => (
       <img 
         src={person.image} 
         alt={person.name} 
-        className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 saturate-[0.8] contrast-[1.15] brightness-[0.9] opacity-90 group-hover:saturate-100 group-hover:opacity-100"
+        className="w-full h-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-105 saturate-[0.8] contrast-[1.15] brightness-[0.9] opacity-90 group-hover:saturate-100 group-hover:opacity-100"
         onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1511367461989-f85a21fda167?q=80&w=1000&auto=format&fit=crop'; }}
       />
       {/* Soft gradient overlay for text legibility */}

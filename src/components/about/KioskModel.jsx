@@ -186,7 +186,7 @@ const KioskScene = () => {
   return (
     <>
       <ambientLight intensity={0.55} />
-      <directionalLight position={[4, 8, 6]} intensity={1.6} />
+      <directionalLight position={[4, 8, 6]} intensity={1.15} />
       <directionalLight position={[-6, 4, 2]} intensity={0.5} color="#9ecbff" />
       <pointLight position={[0, 2.5, 3]} intensity={12} color="#38bdf8" distance={12} />
 
@@ -196,12 +196,12 @@ const KioskScene = () => {
       </Environment>
 
       <Float speed={1.6} rotationIntensity={0.12} floatIntensity={0.35} floatingRange={[-0.06, 0.06]}>
-        <group position={[0, -2.6 * scale, 0]} scale={scale}>
+        <group position={[0, -2.9 * scale, 0]} scale={scale}>
           <Kiosk />
         </group>
       </Float>
 
-      <ContactShadows frames={1} position={[0, -2.6 * scale, 0]} opacity={0.5} scale={12 * scale} blur={2.6} far={5} color="#000" />
+      <ContactShadows frames={1} position={[0, -2.9 * scale, 0]} opacity={0.5} scale={12 * scale} blur={2.6} far={5} color="#000" />
 
       <EffectComposer disableNormalPass multisampling={0}>
         <Bloom luminanceThreshold={0.8} mipmapBlur={false} intensity={0.6} />
@@ -221,7 +221,7 @@ const KioskScene = () => {
 
 const KioskModel = () => (
   <div className="h-full w-full">
-    <Canvas dpr={[1, 1.5]} camera={{ position: [3.6, 3.6, 6.2], fov: 42 }} gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [4.2, 3.8, 7.2], fov: 44 }} gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}>
       <KioskScene />
     </Canvas>
   </div>

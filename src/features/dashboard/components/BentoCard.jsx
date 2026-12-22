@@ -37,11 +37,19 @@ export const BentoCard = ({ card, meta, onClick }) => {
       <motion.div className="pointer-events-none absolute inset-0 z-30 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: specular }} />
 
       <motion.div className="absolute inset-[-5%] h-[110%] w-[110%]" style={{ x: imgX, y: imgY }}>
-        <img
-          src={card.image}
-          alt=""
-          className={`h-full w-full object-cover saturate-[0.88] contrast-[1.03] brightness-[0.92] ${card.imagePosition || 'object-center'} transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]`}
-        />
+        {card.image ? (
+          <img
+            src={card.image}
+            alt=""
+            className={`h-full w-full object-cover saturate-[0.88] contrast-[1.03] brightness-[0.92] ${card.imagePosition || 'object-center'} transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]`}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#091838] via-[#061026] to-[#030612]">
+            <span className="select-none text-5xl font-black tracking-[0.25em] pl-[0.25em] text-transparent bg-clip-text bg-gradient-to-r from-sky-300/40 via-blue-400/50 to-cyan-300/40 transition-transform duration-700 group-hover:scale-110">
+              ELC
+            </span>
+          </div>
+        )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03040D] via-[#03040D]/70 to-[#03040D]/10" />
       </motion.div>
 
@@ -52,7 +60,7 @@ export const BentoCard = ({ card, meta, onClick }) => {
           <span className="rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.2em] backdrop-blur-md" style={{ color: card.color }}>
             {card.subtitle}
           </span>
-          <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">{meta}</span>
+          <span className="shrink-0 rounded-full border border-white/10 bg-black/50 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-white/80 backdrop-blur-md">{meta}</span>
         </div>
 
         <div className="flex items-end justify-between gap-4">

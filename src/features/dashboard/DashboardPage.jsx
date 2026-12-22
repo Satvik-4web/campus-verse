@@ -17,7 +17,8 @@ const metaFor = (card) => {
   const list = DEPARTMENT_VIDEOS[card.title];
   if (!list) return `${DEPARTMENTS_DATA.length} depts`;
   const images = list.filter((m) => isImage(m.url)).length;
-  return images === list.length ? `${list.length} images` : `${list.length} films`;
+  if (images === list.length) return `${list.length} ${list.length === 1 ? 'image' : 'images'}`;
+  return `${list.length} ${list.length === 1 ? 'film' : 'films'}`;
 };
 
 export const DashboardPage = () => {
@@ -67,7 +68,7 @@ export const DashboardPage = () => {
               className="group inline-flex items-center gap-2 text-white/45 transition-colors hover:text-white cursor-pointer bg-transparent border-0 outline-none"
             >
               <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-1" />
-              <span className="hidden text-[10px] font-bold uppercase tracking-[0.2em] sm:inline">Return to Hub</span>
+              <span className="hidden whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.2em] sm:inline">Return to Hub</span>
             </button>
             <div className="h-8 w-px bg-white/10" />
             <div>
@@ -82,7 +83,7 @@ export const DashboardPage = () => {
             <button
               onClick={() => navigate('/about-elc')}
               type="button"
-              className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-950/40 px-3.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-blue-300 backdrop-blur-xl transition-all hover:border-blue-400 hover:text-white cursor-pointer active:scale-95"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-blue-500/20 bg-blue-950/40 px-3.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-blue-300 backdrop-blur-xl transition-all hover:border-blue-400 hover:text-white cursor-pointer active:scale-95"
             >
               <Info size={12} className="text-blue-400" />
               <span>About ELC</span>
@@ -98,7 +99,7 @@ export const DashboardPage = () => {
               <div className="h-7 w-px bg-white/10" />
             </div>
 
-            <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-xl">
+            <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-xl">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]" />
               <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/70">System online</span>
             </div>
