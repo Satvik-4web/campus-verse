@@ -124,7 +124,7 @@ const ShockwaveRing = ({ smoothScroll, start, span, maxScale, thickness }) => {
 
 /** Resting size of the headset. Owned here because useFrame writes scale every
  *  frame, so a JSX scale prop would fight it on every re-render. */
-const BASE_SCALE = 0.84;
+const BASE_SCALE = 0.76;
 
 const GlowingHeadset = ({ smoothScroll }) => {
   const groupRef = useRef();
@@ -148,7 +148,10 @@ const GlowingHeadset = ({ smoothScroll }) => {
       const prepare = (source) => {
         const material = source.clone();
         material.transparent = true;
-        material.envMapIntensity = 0.8;
+        material.color.set('#254866');
+        material.roughness = 0.38;
+        material.metalness = 0.32;
+        material.envMapIntensity = 1.1;
         mats.push(material);
         return material;
       };
@@ -185,7 +188,7 @@ const GlowingHeadset = ({ smoothScroll }) => {
       groupRef.current.rotation.y = THREE.MathUtils.damp(
         groupRef.current.rotation.y, THREE.MathUtils.lerp(-0.3 + pointerY, 0.42, handoff), 5, delta);
 
-      const idleFloat = 0.15 + Math.sin(state.clock.elapsedTime * 0.75) * 0.055;
+      const idleFloat = -0.68 + Math.sin(state.clock.elapsedTime * 0.75) * 0.045;
       const restY = THREE.MathUtils.lerp(idleFloat, 0, Math.min(p * 3, 1));
       
       const aspect = state.viewport.width / state.viewport.height;
@@ -300,8 +303,8 @@ const Scene = ({ smoothScroll, isTransitioning }) => {
   return (
     <>
       <ambientLight intensity={0.65} color="#e4edff" />
-      <spotLight position={[-4, 6, 5]} angle={0.65} penumbra={1} intensity={65} color="#ffffff" />
-      <spotLight position={[5, 1, 2]} angle={0.7} penumbra={1} intensity={28} color="#9dcfff" />
+      <spotLight position={[-4, 6, 5]} angle={0.65} penumbra={1} intensity={55} color="#c7e7ff" />
+      <spotLight position={[5, 1, 2]} angle={0.7} penumbra={1} intensity={40} color="#65c8ff" />
 
       <Environment resolution={256} frames={1}>
         <Lightformer form="rect" intensity={2.5} color="#ffffff" position={[-4, 4, 4]} rotation={[0, Math.PI / 4, 0]} scale={[5, 7, 1]} />

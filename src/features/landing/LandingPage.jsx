@@ -56,10 +56,10 @@ export function LandingPage() {
     const normX = e.clientX / window.innerWidth - 0.5;
     const normY = e.clientY / window.innerHeight - 0.5;
 
-    x.set(normX * -60);
-    y.set(normY * -60);
-    rotateX.set(normY * 15);
-    rotateY.set(normX * -15);
+    x.set(normX * -12);
+    y.set(normY * -8);
+    rotateX.set(normY * 3);
+    rotateY.set(normX * -3);
   };
 
   const triggerTransition = useCallback((direction) => {
@@ -144,7 +144,7 @@ export function LandingPage() {
     >
       {/* Background Big Text */}
       <motion.div
-        className="absolute inset-0 flex items-center justify-center z-0 pointer-events-none overflow-hidden"
+        className="absolute inset-x-0 top-[22%] z-[11] pointer-events-none px-5 text-center"
         style={{
           x: mouseXSpring,
           y: mouseYSpring,
@@ -154,9 +154,9 @@ export function LandingPage() {
           transformStyle: 'preserve-3d'
         }}
       >
-        <h1 className="flex flex-col items-center justify-center font-black tracking-[0.15em] select-none leading-[0.8] text-transparent bg-clip-text bg-gradient-to-b from-sky-200/25 via-sky-300/15 to-sky-500/5 drop-shadow-[0_0_45px_rgba(56,189,248,0.18)] w-full overflow-visible transform landscape:scale-x-100">
-          <span className="portrait:text-[22vw] landscape:text-[13vw] pl-[0.15em] text-center w-full whitespace-nowrap">CAMPUS</span>
-          <span className="portrait:text-[22vw] landscape:text-[13vw] pl-[0.15em] text-center w-full whitespace-nowrap">VERSE</span>
+        <p className="mb-3 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.4em] text-sky-200/60">Step inside a new dimension</p>
+        <h1 className="m-0 whitespace-nowrap text-[7.8vw] font-black leading-none tracking-[0.045em] text-transparent bg-clip-text bg-gradient-to-b from-[#ecf7ff] via-[#b6ddf5] to-[#5998bf] drop-shadow-[0_0_35px_rgba(56,189,248,0.15)] select-none">
+          CAMPUS VERSE
         </h1>
       </motion.div>
 
