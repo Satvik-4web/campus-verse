@@ -1,6 +1,6 @@
-import React, { useRef, useMemo, useEffect } from 'react';
+import React, { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { OrbitControls, useGLTF, Environment, Lightformer } from '@react-three/drei';
+import { OrbitControls, useGLTF, Edges, Environment, Lightformer } from '@react-three/drei';
 import { EffectComposer, Bloom, Glitch, ChromaticAberration, Vignette } from '@react-three/postprocessing';
 import * as THREE from 'three';
 
@@ -83,6 +83,47 @@ const BurstParticles = ({ smoothScroll }) => {
   );
 };
 
+const RecursiveModel = ({ node, isWireframe }) => {
+  if (!node) return null;
+  const lowerName = node.name ? node.name.toLowerCase() : '';
+  if (
+    lowerName.includes('strap') || 
+    lowerName.includes('headband') || 
+    lowerName.includes('lens') || 
+    lowerName.includes('eye') || 
+    lowerName.includes('screen') || 
+    lowerName.includes('glass') || 
+    lowerName.includes('internal') ||
+    lowerName.includes('inner')
+  ) return null;
+
+  return (
+    <group position={node.position} rotation={node.rotation} scale={node.scale}>
+      {node.isMesh && (
+        isWireframe ? (
+          <mesh geometry={node.geometry}>
+            <meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={2} wireframe transparent opacity={0.8} toneMapped={false} />
+          </mesh>
+        ) : (
+          <mesh geometry={node.geometry}>
+            <meshStandardMaterial
+              color="#060d1c"
+              roughness={0.4}
+              metalness={0.6}
+              emissive="#0a2540"
+              emissiveIntensity={0.25}
+            />
+            <Edges color="#7dd3fc" threshold={55} />
+          </mesh>
+        )
+      )}
+      {node.children && node.children.map((child, i) => (
+        <RecursiveModel key={i} node={child} isWireframe={isWireframe} />
+      ))}
+    </group>
+  );
+};
+
 /**
  * Expanding ring left behind by the burst. Camera-facing, additive and
  * depth-write-free so it reads as light rather than as a disc of geometry.
@@ -124,9 +165,9 @@ const ShockwaveRing = ({ smoothScroll, start, span, maxScale, thickness }) => {
 
 /** Resting size of the headset. Owned here because useFrame writes scale every
  *  frame, so a JSX scale prop would fight it on every re-render. */
-const BASE_SCALE = 0.88;
+const BASE_SCALE = 1.12;
 
-const GlowingHeadset = ({ smoothScroll }) => {
+const GlowingHeadset = ({ smoothScroll, isTransitioning }) => {
   const groupRef = useRef();
   const bodyRef = useRef();
   const materialsRef = useRef([]);
@@ -140,37 +181,18 @@ const GlowingHeadset = ({ smoothScroll }) => {
     const center = box.getCenter(new THREE.Vector3());
     cloned.position.set(-center.x, -center.y, -center.z);
     
-    // Preserve the asset's authored textures, including its lenses and fabric.
-    // Own the rendered materials so dissolving never mutates the cached GLTF.
+    // Collect all child materials once for lightning-fast zero-overhead opacity updates
     const mats = [];
     cloned.traverse((child) => {
-      if (!child.isMesh) return;
-      const prepare = (source) => {
-        const material = source.clone();
-        material.transparent = true;
-        material.color.set('#527da9');
-        material.roughness = 0.64;
-        material.metalness = 0.18;
-        material.envMapIntensity = 1.1;
-        mats.push(material);
-        return material;
-      };
-      child.material = Array.isArray(child.material)
-        ? child.material.map(prepare)
-        : prepare(child.material);
+      if (child.material) {
+        child.material.transparent = true;
+        mats.push(child.material);
+      }
     });
     materialsRef.current = mats;
     
     return cloned;
   }, [scene]);
-
-  useEffect(() => () => {
-    centeredModel.traverse((child) => {
-      if (!child.isMesh) return;
-      const materials = Array.isArray(child.material) ? child.material : [child.material];
-      materials.forEach((material) => material.dispose());
-    });
-  }, [centeredModel]);
 
   useFrame((state, delta) => {
     if (!smoothScroll) return;
@@ -180,20 +202,19 @@ const GlowingHeadset = ({ smoothScroll }) => {
     const dissolve = ramp(p, 0.52, 0.82);
 
     if (groupRef.current) {
-      const maxRot = 0.12;
+      const maxRot = Math.PI / 8;
       const pointerX = THREE.MathUtils.clamp((state.pointer.y * Math.PI) / 8, -maxRot, maxRot);
       const pointerY = THREE.MathUtils.clamp((state.pointer.x * Math.PI) / 8, -maxRot, maxRot);
       groupRef.current.rotation.x = THREE.MathUtils.damp(
-        groupRef.current.rotation.x, THREE.MathUtils.lerp(-0.18 + pointerX, -0.12, handoff), 5, delta);
+        groupRef.current.rotation.x, THREE.MathUtils.lerp(pointerX, -0.12, handoff), 5, delta);
       groupRef.current.rotation.y = THREE.MathUtils.damp(
-        groupRef.current.rotation.y, THREE.MathUtils.lerp(-0.42 + pointerY, 0.42, handoff), 5, delta);
+        groupRef.current.rotation.y, THREE.MathUtils.lerp(pointerY, 0.42, handoff), 5, delta);
 
-      groupRef.current.rotation.z = 0.105 * (1 - handoff);
-      const idleFloat = -0.32 + Math.sin(state.clock.elapsedTime * 0.75) * 0.045;
+      const idleFloat = 0.5 + Math.sin(state.clock.elapsedTime * 1.5) * 0.1;
       const restY = THREE.MathUtils.lerp(idleFloat, 0, Math.min(p * 3, 1));
       
       const aspect = state.viewport.width / state.viewport.height;
-      const scaleMultiplier = Math.min(1, aspect / 0.74);
+      const scaleMultiplier = aspect < 1 ? 0.48 : 1.0;
       const currentBaseScale = BASE_SCALE * scaleMultiplier;
 
       groupRef.current.position.y = THREE.MathUtils.lerp(restY, 1.05, handoff);
@@ -224,7 +245,7 @@ const GlowingHeadset = ({ smoothScroll }) => {
     <group ref={groupRef}>
       <group ref={bodyRef}>
         <group scale={20}>
-          <primitive object={centeredModel} />
+          <RecursiveModel node={centeredModel} isWireframe={isTransitioning} />
         </group>
       </group>
 
@@ -235,7 +256,7 @@ const GlowingHeadset = ({ smoothScroll }) => {
 };
 
 const BrightParticles = () => {
-  const count = 36;
+  const count = 90;
   const mesh = useRef();
   const dummy = useMemo(() => new THREE.Object3D(), []);
   
@@ -255,7 +276,7 @@ const BrightParticles = () => {
   useFrame((state, delta) => {
     if (!mesh.current) return;
     particles.forEach((particle, i) => {
-      particle.z += particle.speed * delta * 12;
+      particle.z += particle.speed;
       if (particle.z > 20) particle.z = -20;
       
       dummy.position.set(particle.x, particle.y, particle.z);
@@ -292,8 +313,13 @@ const BrightParticles = () => {
 };
 
 const Scene = ({ smoothScroll, isTransitioning }) => {
+  const lightRef = useRef();
 
   useFrame((state, delta) => {
+    if (lightRef.current) {
+      lightRef.current.intensity = 3 + Math.sin(state.clock.elapsedTime * 2) * 2;
+    }
+
     if (smoothScroll) {
       const p = Math.min(smoothScroll.get(), 1);
       const targetZ = 8 - Math.sin(p * Math.PI) * 1.15;
@@ -303,26 +329,24 @@ const Scene = ({ smoothScroll, isTransitioning }) => {
 
   return (
     <>
-      <hemisphereLight intensity={0.85} color="#bddfff" groundColor="#234189" />
-      <directionalLight position={[-2, 1, 5]} intensity={1.55} color="#acdfff" />
-      <directionalLight position={[3, 2, -3]} intensity={5} color="#39ddff" />
-      <directionalLight position={[-4, -1, -2]} intensity={4} color="#286aff" />
-      <spotLight position={[-4, 6, 5]} angle={0.65} penumbra={1} intensity={55} color="#c7e7ff" />
-      <spotLight position={[5, 1, 2]} angle={0.7} penumbra={1} intensity={40} color="#65c8ff" />
+      <ambientLight intensity={1.2} color="#132a4d" />
+      <pointLight ref={lightRef} position={[0, 0, -1]} color="#0ea5e9" intensity={5} />
+      <spotLight position={[-6, 5, 4]} angle={0.6} penumbra={1} intensity={120} color="#7dd3fc" />
+      <spotLight position={[6, -2, 3]} angle={0.7} penumbra={1} intensity={35} color="#7dd3fc" />
 
-      <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={2.5} color="#ffffff" position={[-4, 4, 4]} rotation={[0, Math.PI / 4, 0]} scale={[5, 7, 1]} />
-        <Lightformer form="rect" intensity={1.2} color="#dbeafe" position={[4, 1, 3]} rotation={[0, -Math.PI / 4, 0]} scale={[3, 6, 1]} />
-        <Lightformer form="rect" intensity={2} color="#ffffff" position={[0, 5, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[6, 3, 1]} />
-        <Lightformer form="rect" intensity={3} color="#70baff" position={[1, 2, -4]} rotation={[0, Math.PI, 0]} scale={[5, 2, 1]} />
+      <Environment resolution={128} frames={1}>
+        <Lightformer form="rect" intensity={3} color="#7dd3fc" position={[-5, 2, 2]} rotation={[0, Math.PI / 2, 0]} scale={[8, 8, 1]} />
+        <Lightformer form="rect" intensity={1.6} color="#1e6fd9" position={[5, -1, 2]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 8, 1]} />
+        <Lightformer form="rect" intensity={0.85} color="#9fd4ff" position={[0, 6, 1]} rotation={[Math.PI / 2, 0, 0]} scale={[10, 10, 1]} />
+        <Lightformer form="ring" intensity={4} color="#38bdf8" position={[0, 0, -6]} scale={6} />
       </Environment>
-
+      
       <BrightParticles />
       <GlowingHeadset smoothScroll={smoothScroll} isTransitioning={isTransitioning} />
 
-      <EffectComposer disableNormalPass multisampling={4}>
-        <Bloom luminanceThreshold={1.2} mipmapBlur intensity={0.18} />
-        <Vignette eskil={false} offset={0.1} darkness={0.65} />
+      <EffectComposer disableNormalPass multisampling={0}>
+        <Bloom luminanceThreshold={0.8} mipmapBlur={false} intensity={0.6} />
+        <Vignette eskil={false} offset={0.1} darkness={1.1} />
         {isTransitioning && (
            <>
              <Glitch 

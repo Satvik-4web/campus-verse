@@ -56,10 +56,10 @@ export function LandingPage() {
     const normX = e.clientX / window.innerWidth - 0.5;
     const normY = e.clientY / window.innerHeight - 0.5;
 
-    x.set(normX * -12);
-    y.set(normY * -8);
-    rotateX.set(normY * 3);
-    rotateY.set(normX * -3);
+    x.set(normX * -60);
+    y.set(normY * -60);
+    rotateX.set(normY * 15);
+    rotateY.set(normX * -15);
   };
 
   const triggerTransition = useCallback((direction) => {
@@ -142,12 +142,9 @@ export function LandingPage() {
         overscrollBehavior: 'none',
       }}
     >
-      <motion.div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{
-        opacity: bgOpacity,
-        background: 'radial-gradient(ellipse 37% 33% at 52% 52%, #37caff88, #135cf44d 54%, transparent), radial-gradient(ellipse 26% 3% at 50% 82%, #168aff38, transparent)',
-      }} />
+      {/* Background Big Text */}
       <motion.div
-        className="absolute inset-x-0 top-[30%] -translate-y-1/2 z-0 pointer-events-none text-center portrait:top-[29%]"
+        className="absolute inset-0 flex items-center justify-center z-0 pointer-events-none overflow-hidden"
         style={{
           x: mouseXSpring,
           y: mouseYSpring,
@@ -157,8 +154,9 @@ export function LandingPage() {
           transformStyle: 'preserve-3d'
         }}
       >
-        <h1 className="m-0 flex justify-center gap-[0.2em] portrait:flex-col portrait:gap-0 text-[min(11.4vw,19vh)] portrait:text-[min(19vw,12vh)] font-black leading-[0.88] tracking-[-0.045em] text-transparent bg-clip-text bg-gradient-to-b from-white via-[#a0deff] to-[#3089ed] drop-shadow-[0_0_32px_rgba(54,155,255,0.32)] select-none">
-          <span>CAMPUS</span>{' '}<span>VERSE</span>
+        <h1 className="flex flex-col items-center justify-center font-black tracking-[0.15em] select-none leading-[0.8] text-transparent bg-clip-text bg-gradient-to-b from-sky-400/45 via-sky-500/25 to-sky-600/10 drop-shadow-[0_0_45px_rgba(56,189,248,0.18)] w-full overflow-visible transform landscape:scale-x-100">
+          <span className="portrait:text-[22vw] landscape:text-[13vw] pl-[0.15em] text-center w-full whitespace-nowrap">CAMPUS</span>
+          <span className="portrait:text-[22vw] landscape:text-[13vw] pl-[0.15em] text-center w-full whitespace-nowrap">VERSE</span>
         </h1>
       </motion.div>
 
@@ -166,8 +164,8 @@ export function LandingPage() {
       <div className="absolute inset-0 z-10 pointer-events-auto">
         <Canvas
           frameloop={activeView === 'home' ? 'always' : 'never'}
-          dpr={[1, 1.75]}
-          gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+          dpr={[1, 1.25]}
+          gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
           camera={{ position: [0, 0, 8], fov: 45 }}
         >
           <Suspense fallback={null}>
