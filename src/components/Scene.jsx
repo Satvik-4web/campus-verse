@@ -165,7 +165,7 @@ const ShockwaveRing = ({ smoothScroll, start, span, maxScale, thickness }) => {
 
 /** Resting size of the headset. Owned here because useFrame writes scale every
  *  frame, so a JSX scale prop would fight it on every re-render. */
-const BASE_SCALE = 1.12;
+const BASE_SCALE = 0.78;
 
 const GlowingHeadset = ({ smoothScroll, isTransitioning }) => {
   const groupRef = useRef();
