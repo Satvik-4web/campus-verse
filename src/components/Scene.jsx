@@ -124,7 +124,7 @@ const ShockwaveRing = ({ smoothScroll, start, span, maxScale, thickness }) => {
 
 /** Resting size of the headset. Owned here because useFrame writes scale every
  *  frame, so a JSX scale prop would fight it on every re-render. */
-const BASE_SCALE = 0.76;
+const BASE_SCALE = 0.66;
 
 const GlowingHeadset = ({ smoothScroll }) => {
   const groupRef = useRef();
@@ -149,8 +149,8 @@ const GlowingHeadset = ({ smoothScroll }) => {
         const material = source.clone();
         material.transparent = true;
         material.color.set('#254866');
-        material.roughness = 0.38;
-        material.metalness = 0.32;
+        material.roughness = 0.55;
+        material.metalness = 0.18;
         material.envMapIntensity = 1.1;
         mats.push(material);
         return material;
@@ -188,7 +188,7 @@ const GlowingHeadset = ({ smoothScroll }) => {
       groupRef.current.rotation.y = THREE.MathUtils.damp(
         groupRef.current.rotation.y, THREE.MathUtils.lerp(-0.3 + pointerY, 0.42, handoff), 5, delta);
 
-      const idleFloat = -0.68 + Math.sin(state.clock.elapsedTime * 0.75) * 0.045;
+      const idleFloat = -0.45 + Math.sin(state.clock.elapsedTime * 0.75) * 0.045;
       const restY = THREE.MathUtils.lerp(idleFloat, 0, Math.min(p * 3, 1));
       
       const aspect = state.viewport.width / state.viewport.height;
