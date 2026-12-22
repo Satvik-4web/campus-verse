@@ -116,7 +116,7 @@ export const UIOverlay = ({ menuState, activeView, setActiveView, smoothScroll, 
         </div>
 
         {/* Bottom Controls */}
-        <div className="flex flex-col items-center justify-end pb-8 pointer-events-auto gap-6 sm:pb-12">
+        <div className="flex flex-col items-center justify-end pb-[1vh] pointer-events-auto gap-6">
           <AnimatePresence>
             {activeView === 'home' && menuState === 'home' && (
               <motion.div
@@ -130,7 +130,7 @@ export const UIOverlay = ({ menuState, activeView, setActiveView, smoothScroll, 
                 <button
                   type="button"
                   onClick={() => triggerTransition && triggerTransition(1)}
-                  className="group flex flex-col items-center gap-2 opacity-70 hover:opacity-100 transition-opacity animate-bounce cursor-pointer bg-transparent border-0 outline-none"
+                  className="group flex flex-col items-center gap-2 opacity-90 hover:opacity-100 transition-opacity cursor-pointer bg-transparent border-0 outline-none"
                 >
                   <span className="text-[10px] font-semibold tracking-[0.2em] text-white group-hover:text-[#38bdf8] group-hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.5)] transition-all uppercase">Scroll or Tap to Enter</span>
                   <ChevronDown size={16} className="text-white group-hover:text-[#38bdf8] transition-colors" />

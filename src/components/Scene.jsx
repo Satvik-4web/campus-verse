@@ -124,7 +124,7 @@ const ShockwaveRing = ({ smoothScroll, start, span, maxScale, thickness }) => {
 
 /** Resting size of the headset. Owned here because useFrame writes scale every
  *  frame, so a JSX scale prop would fight it on every re-render. */
-const BASE_SCALE = 0.66;
+const BASE_SCALE = 0.88;
 
 const GlowingHeadset = ({ smoothScroll }) => {
   const groupRef = useRef();
@@ -148,8 +148,8 @@ const GlowingHeadset = ({ smoothScroll }) => {
       const prepare = (source) => {
         const material = source.clone();
         material.transparent = true;
-        material.color.set('#254866');
-        material.roughness = 0.55;
+        material.color.set('#527da9');
+        material.roughness = 0.64;
         material.metalness = 0.18;
         material.envMapIntensity = 1.1;
         mats.push(material);
@@ -184,15 +184,16 @@ const GlowingHeadset = ({ smoothScroll }) => {
       const pointerX = THREE.MathUtils.clamp((state.pointer.y * Math.PI) / 8, -maxRot, maxRot);
       const pointerY = THREE.MathUtils.clamp((state.pointer.x * Math.PI) / 8, -maxRot, maxRot);
       groupRef.current.rotation.x = THREE.MathUtils.damp(
-        groupRef.current.rotation.x, THREE.MathUtils.lerp(0.08 + pointerX, -0.12, handoff), 5, delta);
+        groupRef.current.rotation.x, THREE.MathUtils.lerp(-0.18 + pointerX, -0.12, handoff), 5, delta);
       groupRef.current.rotation.y = THREE.MathUtils.damp(
-        groupRef.current.rotation.y, THREE.MathUtils.lerp(-0.3 + pointerY, 0.42, handoff), 5, delta);
+        groupRef.current.rotation.y, THREE.MathUtils.lerp(-0.42 + pointerY, 0.42, handoff), 5, delta);
 
-      const idleFloat = -0.45 + Math.sin(state.clock.elapsedTime * 0.75) * 0.045;
+      groupRef.current.rotation.z = 0.105 * (1 - handoff);
+      const idleFloat = -0.32 + Math.sin(state.clock.elapsedTime * 0.75) * 0.045;
       const restY = THREE.MathUtils.lerp(idleFloat, 0, Math.min(p * 3, 1));
       
       const aspect = state.viewport.width / state.viewport.height;
-      const scaleMultiplier = Math.min(1, aspect / 0.9);
+      const scaleMultiplier = Math.min(1, aspect / 0.74);
       const currentBaseScale = BASE_SCALE * scaleMultiplier;
 
       groupRef.current.position.y = THREE.MathUtils.lerp(restY, 1.05, handoff);
@@ -302,7 +303,10 @@ const Scene = ({ smoothScroll, isTransitioning }) => {
 
   return (
     <>
-      <ambientLight intensity={0.65} color="#e4edff" />
+      <hemisphereLight intensity={0.85} color="#bddfff" groundColor="#234189" />
+      <directionalLight position={[-2, 1, 5]} intensity={1.55} color="#acdfff" />
+      <directionalLight position={[3, 2, -3]} intensity={5} color="#39ddff" />
+      <directionalLight position={[-4, -1, -2]} intensity={4} color="#286aff" />
       <spotLight position={[-4, 6, 5]} angle={0.65} penumbra={1} intensity={55} color="#c7e7ff" />
       <spotLight position={[5, 1, 2]} angle={0.7} penumbra={1} intensity={40} color="#65c8ff" />
 

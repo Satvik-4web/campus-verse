@@ -142,9 +142,12 @@ export function LandingPage() {
         overscrollBehavior: 'none',
       }}
     >
-      {/* Background Big Text */}
+      <motion.div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{
+        opacity: bgOpacity,
+        background: 'radial-gradient(ellipse 37% 33% at 52% 52%, #37caff88, #135cf44d 54%, transparent), radial-gradient(ellipse 26% 3% at 50% 82%, #168aff38, transparent)',
+      }} />
       <motion.div
-        className="absolute inset-x-0 top-[22%] z-[11] pointer-events-none px-5 text-center"
+        className="absolute inset-x-0 top-[30%] -translate-y-1/2 z-0 pointer-events-none text-center portrait:top-[29%]"
         style={{
           x: mouseXSpring,
           y: mouseYSpring,
@@ -154,9 +157,8 @@ export function LandingPage() {
           transformStyle: 'preserve-3d'
         }}
       >
-        <p className="mb-3 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.4em] text-sky-200/60">Step inside a new dimension</p>
-        <h1 className="m-0 whitespace-nowrap text-[7.8vw] font-black leading-none tracking-[0.045em] text-transparent bg-clip-text bg-gradient-to-b from-[#ecf7ff] via-[#b6ddf5] to-[#5998bf] drop-shadow-[0_0_35px_rgba(56,189,248,0.15)] select-none">
-          CAMPUS VERSE
+        <h1 className="m-0 flex justify-center gap-[0.2em] portrait:flex-col portrait:gap-0 text-[min(11.4vw,19vh)] portrait:text-[min(19vw,12vh)] font-black leading-[0.88] tracking-[-0.045em] text-transparent bg-clip-text bg-gradient-to-b from-white via-[#a0deff] to-[#3089ed] drop-shadow-[0_0_32px_rgba(54,155,255,0.32)] select-none">
+          <span>CAMPUS</span>{' '}<span>VERSE</span>
         </h1>
       </motion.div>
 
