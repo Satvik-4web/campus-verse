@@ -189,7 +189,7 @@ const GlowingHeadset = ({ smoothScroll }) => {
       const restY = THREE.MathUtils.lerp(idleFloat, 0, Math.min(p * 3, 1));
       
       const aspect = state.viewport.width / state.viewport.height;
-      const scaleMultiplier = Math.min(1, aspect / 1.5);
+      const scaleMultiplier = Math.min(1, aspect / 0.9);
       const currentBaseScale = BASE_SCALE * scaleMultiplier;
 
       groupRef.current.position.y = THREE.MathUtils.lerp(restY, 1.05, handoff);
