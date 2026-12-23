@@ -79,6 +79,7 @@ export const AboutPage = () => (
       <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, ease: EASE }} className="flex items-center justify-between gap-4">
         <Link
           to="/"
+          state={{ openHub: true }}
           className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-white/50 backdrop-blur-xl transition-colors hover:border-sky-400/40 hover:text-white"
         >
           <ArrowLeft size={14} className="transition-transform duration-500 group-hover:-translate-x-0.5" />

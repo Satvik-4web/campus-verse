@@ -76,7 +76,7 @@ export const AboutElcPage = () => {
 
             {/* Breadcrumbs */}
             <nav className="hidden sm:flex items-center gap-2 whitespace-nowrap text-[10px] uppercase tracking-[0.2em] text-white/40">
-              <Link to="/" className="hover:text-sky-300 transition-colors">Campus Verse</Link>
+              <Link to="/" state={{ openHub: true }} className="hover:text-sky-300 transition-colors">Campus Verse</Link>
               <span className="text-white/20">/</span>
               <Link to="/dashboard" className="hover:text-sky-300 transition-colors">Dashboard</Link>
               <span className="text-white/20">/</span>
@@ -486,6 +486,7 @@ export const AboutElcPage = () => {
               </Link>
               <Link
                 to="/"
+                state={{ openHub: true }}
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-white/80 backdrop-blur-xl transition-all hover:border-white/30 hover:bg-white/10 hover:text-white active:scale-95 cursor-pointer"
               >
                 <Compass size={14} />

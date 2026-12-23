@@ -63,7 +63,7 @@ export const DashboardPage = () => {
         <div className="flex items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             <button 
-              onClick={() => navigate('/')} 
+              onClick={() => navigate('/', { state: { openHub: true } })} 
               type="button" 
               className="group inline-flex items-center gap-2 text-white/45 transition-colors hover:text-white cursor-pointer bg-transparent border-0 outline-none"
             >

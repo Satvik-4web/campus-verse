@@ -1,4 +1,5 @@
 import React, { useState, useRef, useCallback, useEffect, Suspense, lazy } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Canvas } from '@react-three/fiber';
 import { motion, AnimatePresence, useMotionValue, useSpring, useMotionValueEvent, useTransform } from 'framer-motion';
 import UIOverlay from '../hub/UIOverlay';
@@ -8,12 +9,15 @@ import { DriftKeyframes, DriftBlob, Starfield } from '../../components/AmbientFi
 const Scene = lazy(() => import('../../components/Scene'));
 
 export function LandingPage() {
+  const location = useLocation();
+  const shouldOpenHub = Boolean(location.state?.openHub);
+
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
 
-  const scrollProgress = useMotionValue(0);
+  const scrollProgress = useMotionValue(shouldOpenHub ? 1 : 0);
   const smoothScroll = useSpring(scrollProgress, {
     stiffness: 80,
     damping: 26,
@@ -21,9 +25,17 @@ export function LandingPage() {
     restDelta: 0.0001,
   });
 
-  const [menuState, setMenuState] = useState('home');
+  const [menuState, setMenuState] = useState(shouldOpenHub ? 'logos' : 'home');
   const [activeView, setActiveView] = useState('home');
   const isTransitioning = false;
+
+  useEffect(() => {
+    if (shouldOpenHub) {
+      scrollProgress.set(1);
+      smoothScroll.jump(1);
+      setMenuState('logos');
+    }
+  }, [shouldOpenHub, scrollProgress, smoothScroll]);
 
   const containerRef = useRef(null);
   const touchLastY = useRef(0);
