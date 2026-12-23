@@ -8,6 +8,7 @@ import DestinationHub from './components/DestinationHub';
 import AboutDrawer from './components/AboutDrawer';
 import ExploreDrawer from './components/ExploreDrawer';
 import VrGamesGrid from '../vr-games/components/VrGamesGrid';
+import { CampusVerseMark } from '../../components/BrandMarks';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -56,22 +57,26 @@ export const UIOverlay = ({ menuState, activeView, setActiveView, smoothScroll, 
             </div>
           </motion.div>
 
-          <motion.div
+          <motion.button
+            type="button"
+            onClick={() => setActiveView('home')}
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.1, ease: EASE }}
-            className="flex items-center gap-4"
+            className="group flex items-center gap-3.5 cursor-pointer bg-transparent border-0 outline-none"
           >
             <div className="flex flex-col items-end text-right">
-              <h2 className="text-sm font-medium tracking-[0.3em] text-white">
-                CAMPUS<span className="font-bold text-[#38bdf8]">VERSE</span>
-              </h2>
-              <p className="text-[8px] text-[#38bdf8]/60 tracking-[0.2em] uppercase mt-1">Explore. Experience. Discover.</p>
+              <span className="text-sm sm:text-[15px] font-semibold tracking-[0.26em] text-white leading-none transition-colors group-hover:text-sky-100">
+                CAMPUS<span className="font-black text-[#38bdf8]">VERSE</span>
+              </span>
+              <span className="mt-1.5 text-[8px] font-medium text-sky-300/80 tracking-[0.24em] uppercase leading-none">
+                Explore · Experience · Discover
+              </span>
             </div>
-            <div className="flex items-center justify-center w-10 h-10 rounded-full border border-[#38bdf8]/40 bg-[#38bdf8]/10 box-glow">
-              <div className="w-4 h-1 bg-[#38bdf8] rounded-full shadow-[0_0_10px_#38bdf8]"></div>
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sky-400/35 bg-sky-500/10 shadow-[0_0_24px_rgba(56,189,248,0.22)] backdrop-blur-md transition-all duration-300 group-hover:border-sky-300/70 group-hover:bg-sky-500/20 group-hover:shadow-[0_0_30px_rgba(56,189,248,0.4)]">
+              <CampusVerseMark size={28} />
             </div>
-          </motion.div>
+          </motion.button>
         </header>
 
         {/* Main Content Area */}
