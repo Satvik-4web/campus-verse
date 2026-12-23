@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import { ElcMark } from '../../../components/BrandMarks';
 
 export const BentoCard = ({ card, meta, onClick }) => {
   const ref = useRef(null);
@@ -44,10 +45,28 @@ export const BentoCard = ({ card, meta, onClick }) => {
             className={`h-full w-full object-cover saturate-[0.88] contrast-[1.03] brightness-[0.92] ${card.imagePosition || 'object-center'} transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]`}
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#091838] via-[#061026] to-[#030612]">
-            <span className="select-none text-5xl font-black tracking-[0.25em] pl-[0.25em] text-transparent bg-clip-text bg-gradient-to-r from-sky-300/40 via-blue-400/50 to-cyan-300/40 transition-transform duration-700 group-hover:scale-110">
-              ELC
-            </span>
+          <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0c1f4a] via-[#071330] to-[#030712]">
+            {/* Ambient radial glow */}
+            <div className="pointer-events-none absolute h-44 w-44 rounded-full bg-blue-500/25 blur-3xl transition-opacity duration-700 group-hover:bg-sky-400/35" />
+            {/* Subtle spatial dot grid */}
+            <div
+              className="pointer-events-none absolute inset-0 opacity-55"
+              style={{
+                backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(125,211,252,0.18) 1px, transparent 0)',
+                backgroundSize: '20px 20px',
+                maskImage: 'radial-gradient(circle at 50% 45%, black 15%, transparent 78%)',
+                WebkitMaskImage: 'radial-gradient(circle at 50% 45%, black 15%, transparent 78%)',
+              }}
+            />
+            {/* Glowing ELC brand mark */}
+            <div className="relative z-10 -mt-5 flex flex-col items-center gap-3 transition-transform duration-700 group-hover:scale-105">
+              <div style={{ filter: 'drop-shadow(0 0 22px rgba(59,130,246,0.55))' }}>
+                <ElcMark size={130} />
+              </div>
+              <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-sky-200/70">
+                Experiential Learning Centre
+              </span>
+            </div>
           </div>
         )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03040D] via-[#03040D]/70 to-[#03040D]/10" />
