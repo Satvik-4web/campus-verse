@@ -154,9 +154,9 @@ export function LandingPage() {
           transformStyle: 'preserve-3d'
         }}
       >
-        <h1 className="flex flex-col items-center justify-center font-black tracking-[0.06em] select-none leading-[0.88] text-transparent bg-clip-text bg-gradient-to-b from-sky-300/65 via-sky-400/45 to-sky-500/20 drop-shadow-[0_0_50px_rgba(56,189,248,0.3)] w-full overflow-visible transform landscape:scale-x-100">
-          <span className="portrait:text-[17.5vw] landscape:text-[15vw] px-[0.06em] text-center w-full whitespace-nowrap">CAMPUS</span>
-          <span className="portrait:text-[17.5vw] landscape:text-[15vw] px-[0.06em] text-center w-full whitespace-nowrap">VERSE</span>
+        <h1 className="flex flex-col items-center justify-center font-black tracking-[0.02em] select-none leading-[0.84] text-transparent bg-clip-text bg-gradient-to-b from-sky-300/75 via-sky-400/55 to-sky-500/25 drop-shadow-[0_0_55px_rgba(56,189,248,0.35)] w-full overflow-visible transform landscape:scale-x-100">
+          <span className="portrait:text-[22vw] landscape:text-[17.5vw] text-center w-full whitespace-nowrap">CAMPUS</span>
+          <span className="portrait:text-[22vw] landscape:text-[17.5vw] text-center w-full whitespace-nowrap">VERSE</span>
         </h1>
       </motion.div>
 
