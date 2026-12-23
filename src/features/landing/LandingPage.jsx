@@ -154,10 +154,54 @@ export function LandingPage() {
           transformStyle: 'preserve-3d'
         }}
       >
-        <h1 className="flex flex-col items-center justify-center font-black tracking-[0.02em] select-none leading-[0.84] text-transparent bg-clip-text bg-gradient-to-b from-sky-300/75 via-sky-400/55 to-sky-500/25 drop-shadow-[0_0_55px_rgba(56,189,248,0.35)] w-full overflow-visible transform landscape:scale-x-100">
-          <span className="portrait:text-[22vw] landscape:text-[17.5vw] text-center w-full whitespace-nowrap">CAMPUS</span>
-          <span className="portrait:text-[22vw] landscape:text-[17.5vw] text-center w-full whitespace-nowrap">VERSE</span>
-        </h1>
+        <h1 className="sr-only">Campus Verse</h1>
+        <svg
+          viewBox="0 0 1200 560"
+          preserveAspectRatio="xMidYMid meet"
+          aria-hidden="true"
+          className="w-[92vw] max-w-[1400px] h-auto max-h-[82vh] select-none overflow-visible drop-shadow-[0_0_65px_rgba(56,189,248,0.32)]"
+        >
+          <defs>
+            <linearGradient id="cv-hero-grad-top" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.82" />
+              <stop offset="55%" stopColor="#38bdf8" stopOpacity="0.48" />
+              <stop offset="100%" stopColor="#0284c7" stopOpacity="0.16" />
+            </linearGradient>
+            <linearGradient id="cv-hero-grad-bot" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0.72" />
+              <stop offset="55%" stopColor="#0ea5e9" stopOpacity="0.38" />
+              <stop offset="100%" stopColor="#0369a1" stopOpacity="0.12" />
+            </linearGradient>
+          </defs>
+          <text
+            x="600"
+            y="245"
+            textAnchor="middle"
+            fontFamily="Inter, system-ui, -apple-system, sans-serif"
+            fontWeight="900"
+            fontSize="248"
+            letterSpacing="18"
+            fill="url(#cv-hero-grad-top)"
+            stroke="rgba(186,230,253,0.32)"
+            strokeWidth="2"
+          >
+            CAMPUS
+          </text>
+          <text
+            x="600"
+            y="495"
+            textAnchor="middle"
+            fontFamily="Inter, system-ui, -apple-system, sans-serif"
+            fontWeight="900"
+            fontSize="248"
+            letterSpacing="26"
+            fill="url(#cv-hero-grad-bot)"
+            stroke="rgba(125,211,252,0.26)"
+            strokeWidth="2"
+          >
+            VERSE
+          </text>
+        </svg>
       </motion.div>
 
       {/* 3D Canvas Background with Lazy-loaded Scene */}
