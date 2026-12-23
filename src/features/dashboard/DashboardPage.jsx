@@ -107,9 +107,9 @@ export const DashboardPage = () => {
         </div>
       </header>
 
-      {/* Main Grid: 8 Cards balanced */}
+      {/* Main Grid: 7 Cards balanced */}
       <main className="relative z-10 mx-auto w-full max-w-[1400px] px-6 pb-28 pt-4 perspective-[2200px] sm:px-10">
-        <div className="grid grid-cols-2 gap-5 lg:grid-cols-3 xl:grid-cols-4 xl:gap-6">
+        <div className="grid grid-cols-2 gap-5 lg:grid-cols-3 xl:gap-6">
           {CARDS_DATA.map((card, i) => (
             <motion.div
               key={card.id}
@@ -118,6 +118,7 @@ export const DashboardPage = () => {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.65, delay: Math.min(i, 4) * 0.07, ease: [0.16, 1, 0.3, 1] }}
               style={{ transformStyle: 'preserve-3d' }}
+              className={i === 6 ? 'lg:col-start-2' : ''}
             >
               <BentoCard card={card} meta={metaFor(card)} onClick={handleCardClick} />
             </motion.div>
